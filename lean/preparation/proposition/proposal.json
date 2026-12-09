@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The entries of $\\sigma$ form a permutation of $1,\\ldots,n$. Its chain starts with $1^n$ and flips the entries of $\\sigma$ from one to zero in order. Every one of the $n+1$ words is prefix normal",
+      "id": "generator-chain",
+      "lean_fragment": "order.Perm (List.range n) ∧\n    ∀ t : ℕ, t ≤ n → PrefixNormal n (order.drop t).toFinset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every contiguous factor has at most as many ones as the equally long prefix",
+      "id": "prefix-normality",
+      "lean_fragment": "∀ start len : ℕ, start + len ≤ n → count ones start len ≤ count ones 0 len",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\sigma=xab y$ be a prefix-normal word chain generator of length $n$, where $a,b$ are adjacent entries in its flip order, and set $\\sigma'=xba y$. Let $w$ be the word obtained after the flips in $x$, before either of the two exchanged flips.",
+      "id": "adjacent-exchange",
+      "lean_fragment": "∀ (n : ℕ) (x y : List ℕ) (a b : ℕ),\n    PrefixNormalAdjacentSwaps.Generator n (x ++ a :: b :: y) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$w$ has a factor occurrence of length $\\ell$ that contains position $a$, omits position $b$, satisfies $b\\le\\ell<a$, and contains at least as many ones as the prefix of $w$ of length $\\ell$.",
+      "id": "obstructing-factor",
+      "lean_fragment": "∃ start len : ℕ, start + len ≤ n ∧\n    (start ≤ a ∧ a < start + len) ∧ ¬ (start ≤ b ∧ b < start + len) ∧\n    b < len ∧ len ≤ a ∧ count before 0 len ≤ count before start len",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $\\sigma'$ fails to be a prefix-normal word chain generator if and only if $a>b$",
+      "id": "failure-classification",
+      "lean_fragment": "(¬ PrefixNormalAdjacentSwaps.Generator n (x ++ b :: a :: y) ↔\n      b < a ∧ PrefixNormalAdjacentSwaps.ObstructingFactor n (a :: b :: y).toFinset a b)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-f1c042f8b07375e687e358a687db4406bd4a1e89",
+  "reading": {
+    "en": {
+      "contribution": "For every valid generator and every adjacent pair, a swap fails exactly when the pair descends and a specified factor of the word before the two flips ties its equal-length prefix.",
+      "credit": "Duncan Adamson, Moritz Dudey, Pamela Fleischmann and Annika Huch, Word Chain Generators for Prefix Normal Words, arXiv:2508.19619v1, 27 August 2025. The four authors pose the local question on PDF p. 9 and give the complete answer in PDF Theorem 20, p. 12, using Lemmas 17 and 18. The corresponding HTML theorem is numbered 3.1.",
+      "motivation": "Adjacent exchanges change a single word of the flip chain. The local question in §3 asks when that change preserves prefix normality.",
+      "statement": "Let $\\sigma=xab y$ be a prefix-normal word chain generator of length $n$, where $a,b$ are adjacent entries in its flip order, and set $\\sigma'=xba y$. Let $w$ be the word obtained after the flips in $x$, before either of the two exchanged flips. Show that $\\sigma'$ fails to be a prefix-normal word chain generator if and only if $a>b$ and $w$ has a factor occurrence of length $\\ell$ that contains position $a$, omits position $b$, satisfies $b\\le\\ell<a$, and contains at least as many ones as the prefix of $w$ of length $\\ell$. Thus every ascending pair can be swapped, and a descending pair can be swapped exactly when this obstruction is absent.",
+      "title": "Which adjacent swaps preserve prefix-normal word chain generators?"
+    },
+    "zh": {
+      "contribution": "对任意合法生成元及任意相邻对，交换恰在相邻对下降且两次翻转之前的词中存在满足位置约束并与等长前缀含同样多个 1 的因子时失效。",
+      "credit": "Duncan Adamson、Moritz Dudey、Pamela Fleischmann 和 Annika Huch 于 2025 年在 arXiv:2508.19619v1 的 PDF 第 9 页提出此问，并在第 12 页定理 20 中用引理 17 和 18 给出完整判据。HTML 将同一定理标为 3.1。",
+      "motivation": "交换翻转序列中的相邻两项只改变词链中的一个词。第 3 节提出何时保持该词的前缀正规性。",
+      "statement": "设 $\\sigma=xab y$ 是长度为 $n$ 的前缀正规词链生成元，其中 $a,b$ 是翻转顺序中的两个相邻项。令 $\\sigma'=xba y$，并记完成 $x$ 中的翻转后、尚未执行这两次翻转时的词为 $w$。证明：$\\sigma'$ 失去前缀正规词链生成元的性质，当且仅当 $a>b$，且 $w$ 有一个长度为 $\\ell$ 的连续因子，其出现位置包含 $a$、排除 $b$，满足 $b\\le\\ell<a$，并且其 1 的个数不少于 $w$ 的等长前缀。因而上升相邻对总能交换，下降相邻对恰在不存在上述障碍因子时可以交换。",
+      "title": "哪些相邻交换保持前缀正规词链生成元的性质？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-012545-13C1-PrefixNormalGeneratorAdjacentSwaps",
+  "review_scope": {
+    "boundary_cases": "All chain states through t=n are included. Empty context lists are allowed. The permutation premise rules out an adjacent pair at lengths zero and one. Empty factors cannot obstruct.",
+    "correspondence": {
+      "conclusion": "Invalidity of the exchanged generator is equivalent to a descending pair with the stated factor obstruction.",
+      "correspondence": "Subtract one from each paper position and leave lengths unchanged. Taking a common list prefix of length j−1 gives the adjacent pair at paper indices j and j+1. The one-based obstruction length inequality becomes b<len≤a in Lean.",
+      "definitions": "Count ones in an interval by intersecting it with the occupied positions. Represent all flip states by successive suffixes of the permutation.",
+      "hypotheses": "The original generator is valid at all times. The factor belongs to the state before either exchanged flip.",
+      "reviewer": "site-review-f5J9zOI7MaYGi2-quYwU0vXTPEQZgKzJsth8r0Q8qd4",
+      "scope": "The local adjacent-exchange classification applies to all lengths and positions that admit an adjacent pair. The paper’s question of all-pairs paths is recorded separately.",
+      "source_statement": "arXiv:2508.19619v1 §3, second question before Figure 4, PDF p. 9. The exact answer is PDF Theorem 20, p. 12, equivalent to the HTML theorem at #S3.Thmtheorem1."
+    },
+    "dependencies": "PDF Definitions 1–3 and 6, Lemmas 17–18, Theorem 20 and Figures 4–7. The target imports Mathlib interval and finite-set cardinality definitions.",
+    "domains": "Finite binary words, natural lengths and positions, permutations of all positions, and valid factor windows.",
+    "nonvacuity": "The valid order (2,1) in length two exhibits a failing exchange. Figure 7 includes a legal descending exchange.",
+    "preparer": "site-publication-f1c042f8b07375e687e358a687db4406bd4a1e89",
+    "reviewer": "site-review-f5J9zOI7MaYGi2-quYwU0vXTPEQZgKzJsth8r0Q8qd4",
+    "source_sha256": "5ad9933c8bc456874ba34fc4f808034a27787cf26124778aa7849e97b5d93df4",
+    "target_digest": "49424e1733d0f003e1809480f0b991a52a07b055d3b4658cec734eb113852cc2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Duncan Adamson",
+      "Moritz Dudey",
+      "Pamela Fleischmann",
+      "Annika Huch"
+    ],
+    "locator": "arXiv:2508.19619v1, §3, p. 9, second question in the paragraph immediately before Figure 4. The complete criterion is Theorem 20, p. 12, with Lemmas 17 and 18, pp. 9–12.",
+    "path": "README.md",
+    "prior_credit": "Adamson, Dudey, Fleischmann and Huch ask which swaps are allowed and prove the full classification in Theorem 20. Lemma 17 treats ascending pairs and Lemma 18 gives the necessary and sufficient obstruction for descending pairs. Theorem 20 uses a weak inequality, equivalent to equality by prefix normality of the word before both flips.",
+    "revision": "f1c042f8b07375e687e358a687db4406bd4a1e89",
+    "sha256": "5ad9933c8bc456874ba34fc4f808034a27787cf26124778aa7849e97b5d93df4"
+  },
+  "source_digest": "5ad9933c8bc456874ba34fc4f808034a27787cf26124778aa7849e97b5d93df4",
+  "sources": {
+    "README.md": {
+      "sha256": "5ad9933c8bc456874ba34fc4f808034a27787cf26124778aa7849e97b5d93df4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Card\nimport Mathlib.Order.Interval.Finset.Nat\n\n/-- Count the ones of a binary word in the zero-based window [start, start + len). -/\ndef PrefixNormalAdjacentSwaps.count (ones : Finset ℕ) (start len : ℕ) : ℕ :=\n  (ones ∩ Finset.Ico start (start + len)).card\n\nopen PrefixNormalAdjacentSwaps\n\n/-- Every factor has at most as many ones as the prefix of the same length. -/\ndef PrefixNormalAdjacentSwaps.PrefixNormal (n : ℕ) (ones : Finset ℕ) : Prop :=\n  ∀ start len : ℕ, start + len ≤ n → count ones start len ≤ count ones 0 len\n\n/-- A permutation of the positions is valid if all n + 1 flip states are prefix normal.\nThe suffix after t flips lists precisely the positions still occupied by ones. -/\ndef PrefixNormalAdjacentSwaps.Generator (n : ℕ) (order : List ℕ) : Prop :=\n  order.Perm (List.range n) ∧\n    ∀ t : ℕ, t ≤ n → PrefixNormal n (order.drop t).toFinset\n\n/-- A factor of the word just before the two flips that obstructs a descending swap.\nIn zero-based coordinates the paper's length bounds become b < len ≤ a. -/\ndef PrefixNormalAdjacentSwaps.ObstructingFactor (n : ℕ) (before : Finset ℕ) (a b : ℕ) : Prop :=\n  ∃ start len : ℕ, start + len ≤ n ∧\n    (start ≤ a ∧ a < start + len) ∧ ¬ (start ≤ b ∧ b < start + len) ∧\n    b < len ∧ len ≤ a ∧ count before 0 len ≤ count before start len\n\n/-- Adamson, Dudey, Fleischmann and Huch, Theorem 20 (arXiv:2508.19619v1). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (x y : List ℕ) (a b : ℕ),\n    PrefixNormalAdjacentSwaps.Generator n (x ++ a :: b :: y) →\n    (¬ PrefixNormalAdjacentSwaps.Generator n (x ++ b :: a :: y) ↔\n      b < a ∧ PrefixNormalAdjacentSwaps.ObstructingFactor n (a :: b :: y).toFinset a b)\n",
+    "state": "preparing",
+    "target_digest": "49424e1733d0f003e1809480f0b991a52a07b055d3b4658cec734eb113852cc2"
+  },
+  "target_id": "proposition"
+}
