@@ -24,6 +24,30 @@
           "value": "该判据只需检查原词链中一个词的特定连续因子，即可确定一次相邻交换是否保持整条词链的前缀正规性。"
         }
       },
+      "review": {
+        "boundary_cases": "All chain states through t=n are included. Empty context lists are allowed. The permutation premise rules out an adjacent pair at lengths zero and one. Empty factors cannot obstruct.",
+        "correspondence": {
+          "conclusion": "Invalidity of the exchanged generator is equivalent to a descending pair with the stated factor obstruction.",
+          "correspondence": "Subtract one from each paper position and leave lengths unchanged. Taking a common list prefix of length j−1 gives the adjacent pair at paper indices j and j+1. The one-based obstruction length inequality becomes b<len≤a in Lean.",
+          "definitions": "Count ones in an interval by intersecting it with the occupied positions. Represent all flip states by successive suffixes of the permutation.",
+          "hypotheses": "The original generator is valid at all times. The factor belongs to the state before either exchanged flip.",
+          "reviewer": "site-review-f5J9zOI7MaYGi2-quYwU0vXTPEQZgKzJsth8r0Q8qd4",
+          "scope": "The local adjacent-exchange classification applies to all lengths and positions that admit an adjacent pair. The paper’s question of all-pairs paths is recorded separately.",
+          "source_statement": "arXiv:2508.19619v1 §3, second question before Figure 4, PDF p. 9. The exact answer is PDF Theorem 20, p. 12, equivalent to the HTML theorem at #S3.Thmtheorem1."
+        },
+        "dependencies": "PDF Definitions 1–3 and 6, Lemmas 17–18, Theorem 20 and Figures 4–7. The target imports Mathlib interval and finite-set cardinality definitions.",
+        "domains": "Finite binary words, natural lengths and positions, permutations of all positions, and valid factor windows.",
+        "evidence": {
+          "audit_sha256": "7158d19168bd82b21312563b3fd995f32b33b43c404b5bc56bd6555fd0517601",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ac7c55e5cbd908df60bc7d7548800c5f2f0f267de0c47e659db22ded746cb1a2"
+        },
+        "nonvacuity": "The valid order (2,1) in length two exhibits a failing exchange. Figure 7 includes a legal descending exchange.",
+        "preparer": "site-publication-f1c042f8b07375e687e358a687db4406bd4a1e89",
+        "reviewer": "site-review-f5J9zOI7MaYGi2-quYwU0vXTPEQZgKzJsth8r0Q8qd4",
+        "source_sha256": "5ad9933c8bc456874ba34fc4f808034a27787cf26124778aa7849e97b5d93df4",
+        "target_digest": "49424e1733d0f003e1809480f0b991a52a07b055d3b4658cec734eb113852cc2"
+      },
       "source": {
         "authors": [
           "Duncan Adamson",
@@ -37,7 +61,7 @@
         "revision": "f1c042f8b07375e687e358a687db4406bd4a1e89",
         "sha256": "5ad9933c8bc456874ba34fc4f808034a27787cf26124778aa7849e97b5d93df4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "49424e1733d0f003e1809480f0b991a52a07b055d3b4658cec734eb113852cc2"
     }
   }
