@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-012545-13C1-PrefixNormalGeneratorAdjacentSwaps",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $\\sigma=xab y$ be a prefix-normal word chain generator of length $n$, where $a,b$ are adjacent entries in its flip order, and set $\\sigma'=xba y$. Let $w$ be the word obtained after the flips in $x$, before either of the two exchanged flips. Show that $\\sigma'$ fails to be a prefix-normal word chain generator if and only if $a>b$ and $w$ has a factor occurrence of length $\\ell$ that contains position $a$, omits position $b$, satisfies $b\\le\\ell<a$, and contains at least as many ones as the prefix of $w$ of length $\\ell$. Thus every ascending pair can be swapped, and a descending pair can be swapped exactly when this obstruction is absent.",
+          "title": "Which adjacent swaps preserve prefix-normal word chain generators?",
+          "value": "The criterion determines whether a given adjacent exchange preserves the validity of the entire chain by checking selected factors in a single word of the original chain."
+        },
+        "zh": {
+          "statement": "设 $\\sigma=xab y$ 是长度为 $n$ 的前缀正规词链生成元，其中 $a,b$ 是翻转顺序中的两个相邻项。令 $\\sigma'=xba y$，并记完成 $x$ 中的翻转后、尚未执行这两次翻转时的词为 $w$。证明：$\\sigma'$ 失去前缀正规词链生成元的性质，当且仅当 $a>b$，且 $w$ 有一个长度为 $\\ell$ 的连续因子，其出现位置包含 $a$、排除 $b$，满足 $b\\le\\ell<a$，并且其 1 的个数不少于 $w$ 的等长前缀。因而上升相邻对总能交换，下降相邻对恰在不存在上述障碍因子时可以交换。",
+          "title": "哪些相邻交换保持前缀正规词链生成元的性质？",
+          "value": "该判据只需检查原词链中一个词的特定连续因子，即可确定一次相邻交换是否保持整条词链的前缀正规性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Duncan Adamson",
+          "Moritz Dudey",
+          "Pamela Fleischmann",
+          "Annika Huch"
+        ],
+        "locator": "arXiv:2508.19619v1, §3, p. 9, second question in the paragraph immediately before Figure 4. The complete criterion is Theorem 20, p. 12, with Lemmas 17 and 18, pp. 9–12.",
+        "path": "README.md",
+        "prior_credit": "Adamson, Dudey, Fleischmann and Huch ask which swaps are allowed and prove the full classification in Theorem 20. Lemma 17 treats ascending pairs and Lemma 18 gives the necessary and sufficient obstruction for descending pairs. Theorem 20 uses a weak inequality, equivalent to equality by prefix normality of the word before both flips.",
+        "revision": "f1c042f8b07375e687e358a687db4406bd4a1e89",
+        "sha256": "5ad9933c8bc456874ba34fc4f808034a27787cf26124778aa7849e97b5d93df4"
+      },
+      "state": "preparing",
+      "target_digest": "49424e1733d0f003e1809480f0b991a52a07b055d3b4658cec734eb113852cc2"
+    }
+  }
 }
