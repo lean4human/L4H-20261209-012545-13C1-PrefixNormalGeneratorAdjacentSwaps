@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first and last states are all ones and all zeros. For n below 2 there is no generator with an adjacent pair.",
+      "clause": "generator-chain",
+      "conclusion": "The Lean predicate is equivalent to the paper’s generator validity condition under the coordinate map.",
+      "definitions": "The bit in position i is one exactly when i is in the support set given by the list suffix after t flips. Lean position i corresponds to paper position i+1.",
+      "dependencies": "PDF Definitions 3 and 6 and the recurrence following Definition 6.",
+      "hypotheses": "Being a permutation of range n makes every position occur exactly once and makes the suffix set the complement of the already flipped positions within the word.",
+      "nonvacuity": "Order (2,1) at n=2 gives (11,10,00).",
+      "quantifiers": "All n+1 states, for t from 0 through n, of the length-n permutation are included.",
+      "scope_and_credit": "Definition of a prefix-normal generator in the four authors’ v1 preprint on PDF pp. 4–5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty factor and prefix count zero. Full-length comparison is equality.",
+      "clause": "prefix-normality",
+      "conclusion": "The inequality for every factor is equivalent to the prefix realizing the maximum number of ones.",
+      "definitions": "count is the cardinality of the intersection of the support with [start,start+len). A prefix is the window starting at zero.",
+      "dependencies": "PDF Definitions 1 and 2. Mathlib Finset.Ico and Finset.card.",
+      "hypotheses": "Only windows with start+len≤n are in the word. The prefix itself is among the factors of that length.",
+      "nonvacuity": "The word 10 is prefix normal and the word 01 fails the test at its second bit.",
+      "quantifiers": "All contiguous factor occurrences of every length within the fixed word are covered.",
+      "scope_and_credit": "The cardinalities include zero ones as required by the authors’ all-zero endpoint and from their definition by counting ones.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either context may be empty. The changed component is |x|+2 in the paper’s one-based chain recurrence.",
+      "clause": "adjacent-exchange",
+      "conclusion": "Swapping preserves the permutation and all support sets except at time |x|+1, just after the first of the two flips.",
+      "definitions": "The entries at the two neighboring positions are a and b in zero-based coordinates. The swapped list has b immediately followed by a in the same context.",
+      "dependencies": "PDF §3 text and Figure 4 on p. 9, Definition 6 and Figures 5–6.",
+      "hypotheses": "The original order satisfies Generator. Its permutation condition forces a and b to be distinct.",
+      "nonvacuity": "At n=2, order (2,1) can be tested with both contexts empty.",
+      "quantifiers": "Every eligible length, valid permutation, and adjacent index is covered by taking x to be the first j−1 entries and y to follow the pair.",
+      "scope_and_credit": "This is the local validity question in the same paragraph as the broader path question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The window bounds apply also at the ends of the word. The strict lower length bound excludes empty factors.",
+      "clause": "obstructing-factor",
+      "conclusion": "The paper’s one-based bounds b≤len<a become b<len≤a in the zero-based encoding, with the factor length itself unchanged.",
+      "definitions": "The occupied set before either flip is (a :: b :: y).toFinset. The factor must contain position a, omit b, and have a ones count at least the prefix count.",
+      "dependencies": "PDF Lemma 18, Figures 6–7 and Theorem 20. Finset interval counting.",
+      "hypotheses": "The pre-flip state belongs to the original prefix-normal chain. The weak count condition therefore means a tie.",
+      "nonvacuity": "For the descending order (2,1) in paper coordinates, the second bit of 11 supplies the length-one obstruction.",
+      "quantifiers": "A single factor occurrence within the length-n word witnesses obstruction.",
+      "scope_and_credit": "The authors’ Theorem 20 uses the weak inequality and Lemma 18 gives the equivalent equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This includes pairs at both ends of a flip order and all legitimate short lengths.",
+      "clause": "failure-classification",
+      "conclusion": "Every ascent remains valid. A descent remains valid exactly when the obstruction is absent.",
+      "definitions": "A failure of Generator is loss of prefix normality at the changed state because the swapped order is still a permutation.",
+      "dependencies": "PDF Lemma 17 for ascents and Lemma 18 for descents, combined in Theorem 20.",
+      "hypotheses": "Validity of the original complete chain gives the pre-flip, original middle and post-flip comparisons. Permutation distinctness exhausts the two strict orders.",
+      "nonvacuity": "The paper’s Figure 7 exhibits both outcomes for descents, and at n=2 the descending order (2,1) fails after exchanging the pair.",
+      "quantifiers": "Both directions hold for the same arbitrary valid generator and same adjacent pair.",
+      "scope_and_credit": "The four authors prove the entire local criterion in the originating v1 preprint.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ac7c55e5cbd908df60bc7d7548800c5f2f0f267de0c47e659db22ded746cb1a2",
+  "repository": "lean4human/L4H-20261209-012545-13C1-PrefixNormalGeneratorAdjacentSwaps",
+  "reviewer_operation": "site-review-f5J9zOI7MaYGi2-quYwU0vXTPEQZgKzJsth8r0Q8qd4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v1 PDF question before Figure 4 gives the local-exchange scope. Definition 6 and Figures 5–6 fix the changed component at |x|+2, after the first of the two flips. The pre-flip witness still uses component |x|+1. Lemma 17 gives every ascending exchange. Lemma 18 gives the exact obstruction for a descending exchange, and Theorem 20 combines them into the same two-sided criterion as the frozen Lean target. The permutation makes the two order cases exhaustive and the pre-flip prefix normality makes the weak count inequality equivalent to the count tie. The bilingual publication content and the manuscript identify all four authors and accurately credit their complete written answer.",
+  "source_digest": "5ad9933c8bc456874ba34fc4f808034a27787cf26124778aa7849e97b5d93df4",
+  "target_id": "proposition"
+}
